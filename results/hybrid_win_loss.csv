@@ -1,0 +1,3 @@
+baseline,improved,unchanged,worse,mean_ndcg_difference
+BM25,65,202,33,0.021911505969241317
+MiniLM HNSW,82,185,33,0.04148971753641792
