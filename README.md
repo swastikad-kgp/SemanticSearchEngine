@@ -151,18 +151,18 @@ BM25 improves upon basic term-frequency scoring through frequency saturation and
 The standard BM25 scoring function is:
 
 $$
-\operatorname{BM25}(q,d)=
+\mathrm{BM25}(q,d)=
 \sum_{t\in q}
-\operatorname{IDF}(t)
+\mathrm{IDF}(t)
 \frac{f(t,d)(k_1+1)}
-{f(t,d)+k_1(1-b+b|d|/\operatorname{avgdl})}
+{f(t,d)+k_1(1-b+b|d|/\mathrm{avgdl})}
 $$
 
 Where:
 
 - $f(t,d)$ is the frequency of term $t$ in document $d$.
 - $|d|$ is the document length.
-- $\operatorname{avgdl}$ is the average document length.
+- $\mathrm{avgdl}$ is the average document length.
 - $k_1$ controls term-frequency saturation.
 - $b$ controls document-length normalization.
 
@@ -177,7 +177,7 @@ Unlike lexical retrieval, dense retrieval can identify semantically related docu
 Cosine similarity between two vectors is defined as:
 
 $$
-\operatorname{sim}(q,d)=
+\mathrm{sim}(q,d)=
 \frac{q\cdot d}{\|q\|\|d\|}
 $$
 
@@ -214,7 +214,7 @@ BM25 is effective at identifying informative keyword matches, while dense retrie
 The hybrid pipeline combines both ranked result lists using Reciprocal Rank Fusion (RRF):
 
 $$
-\operatorname{RRF}(d)=
+\mathrm{RRF}(d)=
 \sum_{i=1}^{m}
 \frac{w_i}{k+r_i(d)}
 $$
@@ -317,7 +317,7 @@ NDCG is one of the primary metrics used in the final comparison because it rewar
 The standard discounted cumulative gain formulation is:
 
 $$
-\operatorname{DCG}@K=
+\mathrm{DCG}@K=
 \sum_{i=1}^{K}
 \frac{2^{rel_i}-1}{\log_2(i+1)}
 $$
@@ -325,9 +325,9 @@ $$
 The score is normalized against the ideal ranking:
 
 $$
-\operatorname{NDCG}@K=
-\frac{\operatorname{DCG}@K}
-{\operatorname{IDCG}@K}
+\mathrm{NDCG}@K=
+\frac{\mathrm{DCG}@K}
+{\mathrm{IDCG}@K}
 $$
 
 Ranking metrics are reported alongside latency because improvements in retrieval quality can require additional computation.
