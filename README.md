@@ -10,6 +10,16 @@
 ![Tests](https://img.shields.io/badge/Tests-146_Passing-brightgreen)
 ![Dataset](https://img.shields.io/badge/Dataset-SciFact-purple)
 
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Streamlit-FF4B4B?logo=streamlit&logoColor=white)](https://semantic-search-swastika.streamlit.app)
+
+**Live Demo:** [Try the Semantic Search Engine](https://semantic-search-swastika.streamlit.app)
+
+Explore 5,183 scientific documents using six retrieval modes, compare ranking algorithms, and view experimental benchmark results directly in your browser.
+
+> **Deployment note:** The application is hosted on Streamlit Community Cloud. Precomputed indexes reduce cold-start computation. Initial loading and cross-encoder reranking may take longer due to shared CPU resource limits.
+
+
+
 A scientific document search engine combining classical lexical retrieval, transformer-based semantic search, approximate nearest-neighbor indexing, reciprocal rank fusion and cross-encoder reranking.
 
 Built and evaluated on the SciFact benchmark, the project compares different retrieval architectures in terms of ranking effectiveness and query latency. It includes custom lexical indexing and ranking implementations, a modular vector retrieval pipeline, an evaluation framework and an interactive Streamlit application.
