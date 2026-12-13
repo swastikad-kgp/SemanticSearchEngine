@@ -10,13 +10,13 @@ ROOT = Path(__file__).resolve().parent
 
 sys.path.insert(0, str(ROOT / "src"))
 
-from data_loader import load_dataset
-from inverted_index import InvertedIndex
+from bootstrap import prepare_resources
+
 from tfidf import TFIDFSearch
 from bm25 import BM25Search
-from embedding_engine import EmbeddingEngine
-from vector_index import VectorIndex
-from hnsw_index import HNSWIndex
+
+
+
 from hybrid_search import HybridSearch
 from reranker import CrossEncoderReranker, RerankedSearch
 
@@ -29,27 +29,13 @@ st.set_page_config(
 @st.cache_resource
 def load_resources():
 
-    corpus, queries, qrels = load_dataset()
-
-    inverted = InvertedIndex.load(
-        ROOT / "indexes" / "inverted_index.json"
+    corpus, queries, inverted, vector, hnsw, engine = (
+        prepare_resources()
     )
 
     tfidf = TFIDFSearch(inverted)
 
     bm25 = BM25Search(inverted)
-
-    vector = VectorIndex.load(
-        ROOT / "indexes" / "dense"
-    )
-
-    hnsw = HNSWIndex.load(
-        ROOT / "indexes" / "hnsw"
-    )
-
-    hnsw.set_ef_search(128)
-
-    engine = EmbeddingEngine()
 
     hybrid = HybridSearch(
         bm25,
