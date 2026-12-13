@@ -11,8 +11,18 @@ __pycache__/
 data/
 
 # Generated indexes
-indexes/
+indexes/*
 
+# Precomputed indexes for cloud deployment
+!indexes/inverted_index.json
+!indexes/dense/
+indexes/dense/*
+!indexes/dense/embeddings.npy
+!indexes/dense/metadata.json
+!indexes/hnsw/
+indexes/hnsw/*
+!indexes/hnsw/hnsw.faiss
+!indexes/hnsw/metadata.json
 # Editor settings
 .vscode/
 
